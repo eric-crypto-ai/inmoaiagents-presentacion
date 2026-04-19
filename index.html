@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>InmoAIAgents — Asistentes con IA para inmobiliarias</title>
+<meta name="description" content="Estoy construyendo una empresa: asistentes con inteligencia artificial que atienden, cualifican y dan seguimiento a clientes de inmobiliarias, 24/7." />
+
+<!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="InmoAIAgents — Asistentes con IA para inmobiliarias" />
+<meta property="og:description" content="Estoy montando una empresa de IA para inmobiliarias. Un empleado digital que no duerme: atiende, cualifica y da seguimiento 24/7." />
+<meta property="og:image" content="og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:site_name" content="InmoAIAgents" />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="InmoAIAgents — Asistentes con IA para inmobiliarias" />
+<meta name="twitter:description" content="Estoy montando una empresa de IA para inmobiliarias. Un empleado digital que no duerme." />
+<meta name="twitter:image" content="og-image.png" />
+
+<!-- Favicon inline (simple letra I) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23F4EFE6'/%3E%3Ctext x='50' y='72' font-family='Georgia,serif' font-size='70' font-style='italic' text-anchor='middle' fill='%23B85530'%3EI%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #F4EFE6;
+    --bg-alt: #EBE3D4;
+    --ink: #1C1A17;
+    --ink-soft: #57514A;
+    --ink-mute: #8A8279;
+    --line: #D9D0BF;
+    --accent: #B85530;
+    --accent-soft: #E4A583;
+    --sage: #7A8B6F;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .serif {
+    font-family: 'Fraunces', Georgia, serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+  }
+
+  section {
+    padding: 14vh 6vw;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .container { max-width: 920px; margin: 0 auto; width: 100%; }
+
+  /* === HERO === */
+  .hero {
+    background: var(--bg);
+    padding-top: 10vh;
+  }
+  .hero .label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 3rem;
+  }
+  .hero h1 {
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 400;
+    line-height: 0.98;
+    margin-bottom: 2rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 300;
+  }
+  .hero .tagline {
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    color: var(--ink-soft);
+    max-width: 560px;
+    margin-top: 1rem;
+  }
+  .hero .meta {
+    position: absolute;
+    bottom: 6vh;
+    left: 6vw;
+    font-size: 0.82rem;
+    color: var(--ink-mute);
+    letter-spacing: 0.05em;
+  }
+  .hero .scroll-hint {
+    position: absolute;
+    bottom: 6vh;
+    right: 6vw;
+    font-size: 0.78rem;
+    color: var(--ink-mute);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+  }
+
+  /* === PROBLEMA === */
+  .problema { background: var(--bg-alt); }
+  .section-num {
+    font-family: 'Fraunces', serif;
+    font-size: 0.9rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-num::after {
+    content: '';
+    flex: 1;
+    max-width: 80px;
+    height: 1px;
+    background: var(--line);
+  }
+  .h2 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 400;
+    line-height: 1.08;
+    margin-bottom: 2rem;
+    max-width: 720px;
+  }
+  .h2 em { font-style: italic; color: var(--accent); font-weight: 300; }
+  .lead {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    max-width: 620px;
+    margin-bottom: 2rem;
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-top: 4rem;
+    border-top: 1px solid var(--line);
+    padding-top: 2.5rem;
+  }
+  .stat .n {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.5rem, 5vw, 3.8rem);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+  .stat .n em { font-style: italic; color: var(--accent); }
+  .stat .t {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    max-width: 240px;
+  }
+
+  /* === SOLUCION === */
+  .solucion { background: var(--bg); }
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.2rem;
+    margin-top: 3rem;
+  }
+  .card {
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    padding: 2rem;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 240px;
+  }
+  .card .k {
+    font-family: 'Fraunces', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .card .tit {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin-top: 1.5rem;
+    line-height: 1.15;
+  }
+  .card .desc {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    margin-top: 0.6rem;
+  }
+  .card.wide { grid-column: span 4; }
+  .card.half { grid-column: span 2; }
+  .card.third { grid-column: span 3; }
+
+  @media (max-width: 760px) {
+    .card.wide, .card.half, .card.third { grid-column: span 6; }
+  }
+
+  /* === COMO FUNCIONA === */
+  .funciona { background: var(--bg-alt); }
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 3rem;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 2rem;
+    padding: 2.2rem 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  .step:last-child { border-bottom: 1px solid var(--line); }
+  .step .num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--accent);
+  }
+  .step .content h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+    line-height: 1.2;
+  }
+  .step .content p {
+    color: var(--ink-soft);
+    font-size: 1rem;
+    max-width: 580px;
+  }
+  .step .content .meta {
+    font-size: 0.82rem;
+    color: var(--ink-mute);
+    margin-top: 0.6rem;
+    letter-spacing: 0.03em;
+  }
+
+  /* === QUOTE === */
+  .quote {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .quote .q {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 300;
+    line-height: 1.2;
+    font-style: italic;
+  }
+  .quote .q::before { content: '«'; color: var(--accent-soft); margin-right: 0.3rem; }
+  .quote .q::after { content: '»'; color: var(--accent-soft); margin-left: 0.3rem; }
+  .quote .attr {
+    margin-top: 3rem;
+    font-size: 0.85rem;
+    color: var(--accent-soft);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* === ESTADO === */
+  .estado { background: var(--bg); }
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 140px 1fr auto;
+    gap: 2rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .row .when {
+    font-family: 'Fraunces', serif;
+    font-size: 0.9rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .row .what {
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .row .what small {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+    margin-top: 0.3rem;
+  }
+  .row .tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage);
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--sage);
+    border-radius: 2px;
+  }
+  .row .tag.next {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 640px) {
+    .row { grid-template-columns: 1fr; gap: 0.4rem; }
+  }
+
+  /* === CIERRE === */
+  .cierre {
+    background: var(--bg-alt);
+    text-align: left;
+  }
+  .cierre h2 {
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+    font-weight: 300;
+    line-height: 1.05;
+    max-width: 760px;
+    margin-bottom: 2rem;
+  }
+  .cierre h2 em { font-style: italic; color: var(--accent); }
+  .cierre p {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    max-width: 580px;
+    margin-bottom: 1.2rem;
+  }
+  .signature {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    margin-top: 4rem;
+    color: var(--ink);
+  }
+  .footer {
+    margin-top: 3rem;
+    font-size: 0.78rem;
+    color: var(--ink-mute);
+    letter-spacing: 0.1em;
+  }
+
+  /* === FADE-IN === */
+  .fade { opacity: 0; transform: translateY(20px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .fade.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="label fade">Eric Castillo · Proyecto personal · 2026</div>
+    <h1 class="serif fade">Estoy construyendo<br/>asistentes <em>con inteligencia artificial</em><br/>para inmobiliarias.</h1>
+    <p class="tagline fade">Un sistema que atiende, cualifica y da seguimiento a los clientes de una agencia inmobiliaria —  24 horas al día, sin que se escape ninguno.</p>
+  </div>
+  <div class="meta">InmoAIAgents</div>
+  <div class="scroll-hint">Scroll ↓</div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="problema">
+  <div class="container">
+    <div class="section-num fade">01 — El problema</div>
+    <h2 class="h2 serif fade">Cuando alguien pregunta por un piso,<br/><em>tiene prisa.</em></h2>
+    <p class="lead fade">Una persona que busca casa contacta con 4 o 5 inmobiliarias a la vez. La que responde primero y mejor se queda la visita. Las demás, pierden la venta sin enterarse.</p>
+    <p class="lead fade">El problema no es que las inmobiliarias lo hagan mal. Es que son personas, trabajan horarios normales, y no pueden responder a las 23:14 de un domingo. Pero el cliente sí pregunta a las 23:14 de un domingo.</p>
+
+    <div class="stat-row fade">
+      <div class="stat">
+        <div class="n serif"><em>48h</em></div>
+        <div class="t">es lo que tarda de media una inmobiliaria en contestar un contacto nuevo.</div>
+      </div>
+      <div class="stat">
+        <div class="n serif"><em>5 min</em></div>
+        <div class="t">es lo que espera el cliente antes de pasar al siguiente.</div>
+      </div>
+      <div class="stat">
+        <div class="n serif"><em>24/7</em></div>
+        <div class="t">es el horario al que está acostumbrado el cliente de hoy.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUCION -->
+<section class="solucion">
+  <div class="container">
+    <div class="section-num fade">02 — Qué estoy construyendo</div>
+    <h2 class="h2 serif fade">Un <em>empleado digital</em><br/>que no duerme, no olvida y no se equivoca de nombre.</h2>
+    <p class="lead fade">Piensa en un recepcionista muy bueno. Recibe a cada persona, le pregunta lo importante, le da información útil, y cuando el cliente está listo, se lo pasa al comercial humano con todo el contexto preparado.</p>
+
+    <div class="bento">
+      <div class="card wide fade">
+        <div class="k serif">01</div>
+        <div>
+          <div class="tit serif">Contesta al instante</div>
+          <div class="desc">Cuando alguien pregunta por un piso — da igual si es por la web, WhatsApp o email — recibe una respuesta en segundos. No espera 2 días.</div>
+        </div>
+      </div>
+      <div class="card half fade">
+        <div class="k serif">02</div>
+        <div>
+          <div class="tit serif">Pregunta lo justo</div>
+          <div class="desc">Sabe qué hay que preguntar para entender si el cliente va en serio.</div>
+        </div>
+      </div>
+      <div class="card third fade">
+        <div class="k serif">03</div>
+        <div>
+          <div class="tit serif">Ordena y prioriza</div>
+          <div class="desc">Clasifica a los clientes en un panel. El comercial ve de un vistazo quién está caliente y quién puede esperar.</div>
+        </div>
+      </div>
+      <div class="card third fade">
+        <div class="k serif">04</div>
+        <div>
+          <div class="tit serif">Hace el seguimiento</div>
+          <div class="desc">Ese "te escribo la semana que viene" que nadie cumple, lo hace el sistema, puntual.</div>
+        </div>
+      </div>
+      <div class="card wide fade">
+        <div class="k serif">05</div>
+        <div>
+          <div class="tit serif">Deja al humano para lo que importa</div>
+          <div class="desc">El comercial ya no pierde tiempo con "¿tienes algo en el barrio X?". Se dedica a lo que de verdad cierra ventas: visitas, confianza, negociación.</div>
+        </div>
+      </div>
+      <div class="card half fade">
+        <div class="k serif">06</div>
+        <div>
+          <div class="tit serif">Aprende del negocio</div>
+          <div class="desc">Cada conversación mejora al siguiente cliente.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNCIONA -->
+<section class="funciona">
+  <div class="container">
+    <div class="section-num fade">03 — Cómo funciona, en claro</div>
+    <h2 class="h2 serif fade">Una <em>escena real</em>, paso a paso.</h2>
+    <p class="lead fade">Marta, 34 años, busca un piso en Valencia. Son las 22:30 de un martes.</p>
+
+    <div class="steps">
+      <div class="step fade">
+        <div class="num serif">01</div>
+        <div class="content">
+          <h3 class="serif">Marta rellena un formulario en la web de la inmobiliaria.</h3>
+          <p>Nombre, teléfono, qué busca. Le da a "enviar".</p>
+          <div class="meta">Segundos que pasan: 0</div>
+        </div>
+      </div>
+      <div class="step fade">
+        <div class="num serif">02</div>
+        <div class="content">
+          <h3 class="serif">En su WhatsApp le llega un mensaje.</h3>
+          <p>Un asistente le saluda, le dice qué viviendas parecen encajar, y le pregunta un par de cosas: ¿presupuesto? ¿cuándo quiere mudarse?</p>
+          <div class="meta">Segundos que pasan: 30</div>
+        </div>
+      </div>
+      <div class="step fade">
+        <div class="num serif">03</div>
+        <div class="content">
+          <h3 class="serif">Marta responde. El sistema la entiende.</h3>
+          <p>Descubre que tiene presupuesto real, que quiere verlo esta semana y que ya ha vendido la casa antigua. Es un cliente caliente.</p>
+          <div class="meta">Segundos que pasan: 120</div>
+        </div>
+      </div>
+      <div class="step fade">
+        <div class="num serif">04</div>
+        <div class="content">
+          <h3 class="serif">El comercial recibe un aviso.</h3>
+          <p>En su móvil: "Marta. Presupuesto 240k. Quiere visitar esta semana. Listo para llamar." No "un formulario nuevo". El caso, ya resumido.</p>
+          <div class="meta">Segundos que pasan: 125</div>
+        </div>
+      </div>
+      <div class="step fade">
+        <div class="num serif">05</div>
+        <div class="content">
+          <h3 class="serif">Al día siguiente, el comercial la llama.</h3>
+          <p>Ya sabe todo. No pierde 10 minutos en "cuénteme qué busca". Va directo a proponer visita. Mientras tanto, el sistema sigue atendiendo a los otros 8 contactos que llegaron esa noche.</p>
+          <div class="meta">Segundos que pasan: el comercial eligió cuándo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote">
+  <div class="container">
+    <div class="q serif fade">Lo que hago no es "poner un chatbot". Es construir el sistema nervioso que conecta al cliente, al comercial y al CRM, con inteligencia artificial encima.</div>
+    <div class="attr fade">— el porqué del proyecto</div>
+  </div>
+</section>
+
+<!-- ESTADO -->
+<section class="estado">
+  <div class="container">
+    <div class="section-num fade">04 — Dónde estoy hoy</div>
+    <h2 class="h2 serif fade">Esto <em>no es una idea</em>.<br/>Está funcionando.</h2>
+    <p class="lead fade">Llevo meses construyéndolo fase a fase. Cada pieza se despliega, se prueba con casos reales, y solo entonces se pasa a la siguiente.</p>
+
+    <div class="timeline">
+      <div class="row fade">
+        <div class="when serif">Fase 1 — 3</div>
+        <div class="what">Base del sistema: recepción de contactos, clasificación, panel de gestión.<small>El esqueleto. Funcionando desde hace meses.</small></div>
+        <div class="tag">Cerrada</div>
+      </div>
+      <div class="row fade">
+        <div class="when serif">Fase 4</div>
+        <div class="what">Capa de inteligencia artificial: la IA ya escribe mensajes y cualifica clientes.<small>La pieza que diferencia el proyecto. Desplegada en abril 2026.</small></div>
+        <div class="tag">En curso</div>
+      </div>
+      <div class="row fade">
+        <div class="when serif">Fase 5</div>
+        <div class="what">WhatsApp bidireccional: el cliente conversa, no solo recibe.<small>Siguiente salto.</small></div>
+        <div class="tag next">Próxima</div>
+      </div>
+      <div class="row fade">
+        <div class="when serif">Fase 6 — 7</div>
+        <div class="what">Panel comercial avanzado y analítica de negocio.<small>Para convertirlo en producto replicable a más inmobiliarias.</small></div>
+        <div class="tag next">Planificada</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="cierre">
+  <div class="container">
+    <div class="section-num fade">05 — Por qué lo hago</div>
+    <h2 class="serif fade">No estoy montando<br/>una <em>app más</em>.<br/>Estoy montando un <em>servicio</em>.</h2>
+    <p class="fade">La idea es simple: que cualquier inmobiliaria pequeña pueda tener, por una cuota, lo que hoy solo tienen las grandes. Un equipo digital que responde, cualifica y da seguimiento mejor que un junior humano, sin horarios ni sueldos.</p>
+    <p class="fade">Si funciona con una agencia, funciona con cien. Por eso lo diseño desde el principio como un producto, no como un favor.</p>
+    <div class="signature serif fade">— Eric</div>
+    <div class="footer fade">InmoAIAgents · 2026 · construido en España</div>
+  </div>
+</section>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('show');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade').forEach((el, i) => {
+    el.style.transitionDelay = `${Math.min(i * 60, 400)}ms`;
+    io.observe(el);
+  });
+</script>
+
+</body>
+</html>
